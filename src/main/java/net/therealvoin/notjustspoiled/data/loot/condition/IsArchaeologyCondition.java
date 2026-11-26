@@ -27,9 +27,7 @@ public class IsArchaeologyCondition implements LootItemCondition {
 
     public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<IsArchaeologyCondition> {
         @Override
-        public void serialize(@NotNull JsonObject pJson, @NotNull IsArchaeologyCondition pValue, @NotNull JsonSerializationContext pSerializationContext) {
-
-        }
+        public void serialize(@NotNull JsonObject pJson, @NotNull IsArchaeologyCondition pValue, @NotNull JsonSerializationContext pSerializationContext) {}
 
         @Override
         public @NotNull IsArchaeologyCondition deserialize(@NotNull JsonObject pJson, @NotNull JsonDeserializationContext pSerializationContext) {
