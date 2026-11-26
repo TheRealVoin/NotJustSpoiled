@@ -3,7 +3,6 @@ package net.therealvoin.notjustspoiled.event;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
@@ -14,36 +13,26 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
 import net.minecraftforge.event.AddPackFindersEvent;
-import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.registries.DataPackRegistryEvent;
 import net.therealvoin.notjustspoiled.NotJustSpoiled;
 import net.therealvoin.notjustspoiled.data.foodcategory.FoodCategoryData;
-import net.therealvoin.notjustspoiled.data.foodcategory.FoodCategoryReloadListener;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusData;
-import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusReloadListener;
 import net.therealvoin.notjustspoiled.data.recipe.SpoiledFoodBrewingRecipe;
 import net.therealvoin.notjustspoiled.foodspoilage.*;
 import net.therealvoin.notjustspoiled.config.NJSServerConfig;
-import net.therealvoin.notjustspoiled.foodspoilage.*;
-import net.therealvoin.notjustspoiled.network.NJSNetwork;
-import net.therealvoin.notjustspoiled.network.SyncFoodCategoryDataPacket;
-import net.therealvoin.notjustspoiled.network.SyncFoodStatusDataPacket;
+import net.therealvoin.notjustspoiled.registry.NJSDatapackRegistries;
 
 import java.nio.file.Path;
-import java.util.EnumMap;
-import java.util.Map;
 
 public class NJSCommonEvents {
     @Mod.EventBusSubscriber(modid = NotJustSpoiled.MOD_ID)
     public static class ForgeBus {
-        // Food spoilage events
         @SubscribeEvent
         public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
             if (!(event.getLevel() instanceof ServerLevel serverLevel)) {
@@ -69,38 +58,25 @@ public class NJSCommonEvents {
 
             FoodSpoilageManager.changeEnvironmentAndUpdate(itemEntityStack, FoodEnvironment.OPEN_AIR, serverLevel);
         }
-
-        @SubscribeEvent
-        public static void registerDataDriven(AddReloadListenerEvent event) {
-            event.addListener(new FoodStatusReloadListener());
-            event.addListener(new FoodCategoryReloadListener());
-        }
-
-        @SubscribeEvent
-        public static void onDatapackSync(OnDatapackSyncEvent event) {
-            Map<FoodStatus, FoodStatusData> statusDataMap = new EnumMap<>(FoodStatus.class);
-            Map<FoodCategory, FoodCategoryData> categoryDataMap = new EnumMap<>(FoodCategory.class);
-
-            for (FoodStatus foodStatus : FoodStatus.values()) {
-                statusDataMap.put(foodStatus, foodStatus.getServerData());
-            }
-
-            for (FoodCategory foodfoodCategory : FoodCategory.values()) {
-                categoryDataMap.put(foodfoodCategory, foodfoodCategory.getServerData());
-            }
-
-            SyncFoodStatusDataPacket statusPacket = new SyncFoodStatusDataPacket(statusDataMap);
-            SyncFoodCategoryDataPacket categoryPacket = new SyncFoodCategoryDataPacket(categoryDataMap);
-
-            for (ServerPlayer player : event.getPlayers()) {
-                NJSNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), statusPacket);
-                NJSNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), categoryPacket);
-            }
-        }
     }
 
     @Mod.EventBusSubscriber(modid = NotJustSpoiled.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static class ModBus {
+        @SubscribeEvent
+        public static void registerDatapacks(DataPackRegistryEvent.NewRegistry event) {
+            event.dataPackRegistry(
+                    NJSDatapackRegistries.FOOD_STATUS_DATA_KEY,
+                    FoodStatusData.CODEC,
+                    FoodStatusData.CODEC
+            );
+
+            event.dataPackRegistry(
+                    NJSDatapackRegistries.FOOD_CATEGORY_DATA_KEY,
+                    FoodCategoryData.CODEC,
+                    FoodCategoryData.CODEC
+            );
+        }
+
         @SubscribeEvent
         public static void registerBrewingRecipe(FMLCommonSetupEvent event) {
             event.enqueueWork(() -> BrewingRecipeRegistry.addRecipe(new SpoiledFoodBrewingRecipe()));
