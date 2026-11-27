@@ -174,6 +174,610 @@
         },
         {
           "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_create"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/airship_village/airship_village_treasure"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/cabin_village/cabin_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/clockwork_village/clockwork_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/kutcha_village/kutcha_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_butcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_create"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/marketstead_village/marketstead_village_tomb"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_butcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_create"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mediterranean_village/mediterranean_village_treasure"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/minka_village/minka_village_treasure"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/mossy_mounds/mossy_mounds_treasure"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/oasis_village/oasis_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_cartographer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_create"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/pirate_village/pirate_village_treasure"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_armorer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_butcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_cleric"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_create"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_fisherman"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_fletcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_leatherworker"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_mason"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/swamp_village/swamp_village_tomb"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_bedroom"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_blacksmith"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_butcher"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_create"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_farmhouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_kitchen"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_library"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_shepard"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "integrated_villages:chests/tavern_village/tavern_village_treasure"
+        },
+        {
+          "condition": "forge:loot_table_id",
           "loot_table_id": "nova_structures:chests/hamlet/hamlet"
         },
         {
