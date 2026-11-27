@@ -7,12 +7,6 @@ public class NJSServerConfig {
     public static final ForgeConfigSpec.DoubleValue FOOD_SPOILAGE_IN_INVENTORY_MULTIPLIER;
     public static final ForgeConfigSpec.DoubleValue FOOD_SPOILAGE_IN_STORAGE_MULTIPLIER;
     public static final ForgeConfigSpec.DoubleValue FOOD_SPOILAGE_ON_OPEN_AIR_MULTIPLIER;
-    public static final ForgeConfigSpec.DoubleValue FRESH_OR_STALE$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE;
-    public static final ForgeConfigSpec.DoubleValue FRESH_OR_STALE$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE;
-    public static final ForgeConfigSpec.DoubleValue RANDOM$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE;
-    public static final ForgeConfigSpec.DoubleValue RANDOM$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE;
-    public static final ForgeConfigSpec.DoubleValue RANDOM$CHANCE_TO_APPEAR_HALF_SPOILED_FOOD_IN_STORAGE;
-    public static final ForgeConfigSpec.DoubleValue RANDOM$CHANCE_TO_APPEAR_SPOILED_FOOD_IN_STORAGE;
     public static final ForgeConfigSpec.EnumValue<FoodCraftingMode> FOOD_CRAFTING_MODE;
 
     static {
@@ -36,63 +30,6 @@ public class NJSServerConfig {
                 .translation("config.notjustspoiled.food_spoilage_multiplier.open_air")
                 .worldRestart()
                 .defineInRange("foodSpoilageOnOpenAirMultiplier", 2, 0.01, 100);
-        builder.pop();
-
-        builder.translation("config.notjustspoiled.chance_to_appear_food_in_storage").push("Chance to appear food in storage");
-        builder.translation("config.notjustspoiled.chance_to_appear_food_in_storage.fresh_or_stale").push("Fresh or stale");
-        FRESH_OR_STALE$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE = builder
-                .comment(
-                        "Chance of fresh food to appear in storage.",
-                        "Note: all values must add up to 1."
-                )
-                .translation("config.notjustspoiled.chance_to_appear_food_in_storage.fresh")
-                .worldRestart()
-                .defineInRange("chanceToAppearFreshFoodInStorage", 0.5, 0, 1);
-
-        FRESH_OR_STALE$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE = builder
-                .comment(
-                        "Chance of stale food to appear in storage.",
-                        "Note: all values must add up to 1."
-                )
-                .translation("config.notjustspoiled.chance_to_appear_food_in_storage.stale")
-                .worldRestart()
-                .defineInRange("chanceToAppearStaleFoodInStorage", 0.5, 0, 1);
-        builder.pop();
-
-        builder.translation("config.notjustspoiled.chance_to_appear_food_in_storage.random").push("Random");
-        RANDOM$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE = builder
-                .comment(
-                        "Chance of fresh food to appear in storage.",
-                        "Note: all values must add up to 1."
-                )
-                .translation("config.notjustspoiled.chance_to_appear_food_in_storage.fresh")
-                .worldRestart()
-                .defineInRange("chanceToAppearFreshFoodInStorage", 0.1, 0, 1);
-        RANDOM$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE = builder
-                .comment(
-                        "Chance of stale food to appear in storage.",
-                        "Note: all values must add up to 1."
-                )
-                .translation("config.notjustspoiled.chance_to_appear_food_in_storage.stale")
-                .worldRestart()
-                .defineInRange("chanceToAppearStaleFoodInStorage", 0.2, 0, 1);
-        RANDOM$CHANCE_TO_APPEAR_HALF_SPOILED_FOOD_IN_STORAGE = builder
-                .comment(
-                        "Chance of half-spoiled food to appear in storage.",
-                        "Note: all values must add up to 1."
-                )
-                .translation("config.notjustspoiled.chance_to_appear_food_in_storage.half-spoiled")
-                .worldRestart()
-                .defineInRange("chanceToAppearHalfSpoiledFoodInStorage", 0.3, 0, 1);
-        RANDOM$CHANCE_TO_APPEAR_SPOILED_FOOD_IN_STORAGE = builder
-                .comment(
-                        "Chance of spoiled food to appear in storage.",
-                        "Note: all values must add up to 1."
-                )
-                .translation("config.notjustspoiled.chance_to_appear_food_in_storage.spoiled")
-                .worldRestart()
-                .defineInRange("chanceToAppearSpoiledFoodInStorage", 0.4, 0, 1);
-        builder.pop();
         builder.pop();
 
         FOOD_CRAFTING_MODE = builder
