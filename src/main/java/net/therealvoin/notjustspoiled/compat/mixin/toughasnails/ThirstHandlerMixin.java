@@ -6,10 +6,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.therealvoin.notjustspoiled.common.data.foodstatus.FoodStatusEffectData;
-import net.therealvoin.notjustspoiled.common.foodspoilage.FoodEnvironment;
-import net.therealvoin.notjustspoiled.common.foodspoilage.FoodSpoilageManager;
-import net.therealvoin.notjustspoiled.common.foodspoilage.FoodStatus;
+import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusEffectData;
+import net.therealvoin.notjustspoiled.foodspoilage.FoodSpoilageManager;
+import net.therealvoin.notjustspoiled.foodspoilage.FoodStatus;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -28,7 +27,7 @@ public abstract class ThirstHandlerMixin {
 
             FoodSpoilageManager.updateFoodLifetime(itemStack, serverLevel);
 
-            for (FoodStatusEffectData effect : foodStatus.getData().effects()) {
+            for (FoodStatusEffectData effect : foodStatus.getEffects(serverLevel.registryAccess())) {
                 if (player.getRandom().nextFloat() < effect.applyChance()) {
                     player.addEffect(
                             new MobEffectInstance(
@@ -43,7 +42,7 @@ public abstract class ThirstHandlerMixin {
                 }
             }
 
-            return foodStatus.getModifiedNutrition(defaultThirst);
+            return foodStatus.getModifiedNutrition(defaultThirst, serverLevel.registryAccess());
         }
 
         return defaultThirst;
