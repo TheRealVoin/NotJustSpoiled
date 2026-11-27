@@ -16,19 +16,16 @@ public class NJSServerConfig {
         FOOD_SPOILAGE_IN_INVENTORY_MULTIPLIER = builder
                 .comment("A modifier that affects the speed of food spoiling in inventory.")
                 .translation("config.notjustspoiled.food_spoilage_multiplier.inventory")
-                .worldRestart()
                 .defineInRange("foodSpoilageInInventoryMultiplier", 1, 0.01, 100);
 
         FOOD_SPOILAGE_IN_STORAGE_MULTIPLIER = builder
                 .comment("A modifier that affects the speed of food spoiling in storage.")
                 .translation("config.notjustspoiled.food_spoilage_multiplier.storage")
-                .worldRestart()
                 .defineInRange("foodSpoilageInStorageMultiplier", 0.7, 0.01, 100);
 
         FOOD_SPOILAGE_ON_OPEN_AIR_MULTIPLIER = builder
                 .comment("A modifier that affects the speed of food spoiling on open air.")
                 .translation("config.notjustspoiled.food_spoilage_multiplier.open_air")
-                .worldRestart()
                 .defineInRange("foodSpoilageOnOpenAirMultiplier", 2, 0.01, 100);
         builder.pop();
 
@@ -42,7 +39,6 @@ public class NJSServerConfig {
                         "FRESH_OR_STALE_STATUS: the food can be crafted only when all ingredients are fresh or stale. If all food is fresh or stale, then AVERAGE logic will be applied, and when there are both, then WORST_STATUS will be applied."
                 )
                 .translation("config.notjustspoiled.food_crafting_mode")
-                .worldRestart()
                 .defineEnum("foodCraftingMode", FoodCraftingMode.FRESH_OR_STALE_STATUS);
 
         CONFIG = builder.build();
