@@ -7,13 +7,18 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
@@ -58,6 +63,23 @@ public class NJSCommonEvents {
             }
 
             FoodSpoilageManager.changeEnvironmentAndUpdate(itemEntityStack, FoodEnvironment.OPEN_AIR, serverLevel);
+        }
+
+        @SubscribeEvent
+        public static void onEntityChangedDimension(EntityTravelToDimensionEvent event) {
+            Entity entity = event.getEntity();
+            Level oldLevel = entity.level();
+
+            if (entity instanceof ItemEntity itemEntity) {
+                FoodSpoilageManager.updateFoodLifetime(itemEntity.getItem(), oldLevel);
+            }
+
+            if (entity instanceof Player player) {
+                Inventory inventory = player.getInventory();
+                for (int i = 0; i < inventory.getContainerSize(); i++) {
+                    FoodSpoilageManager.updateFoodLifetime(inventory.getItem(i), oldLevel);
+                }
+            }
         }
     }
 
