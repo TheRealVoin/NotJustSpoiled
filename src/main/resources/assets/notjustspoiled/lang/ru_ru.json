@@ -25,18 +25,6 @@
   "config.notjustspoiled.food_spoilage_multiplier.open_air": "Множитель порчи на открытом воздухе",
   "config.notjustspoiled.food_spoilage_multiplier.open_air.tooltip": "Множитель, влияющий на скорость порчи еды на открытом воздухе.",
 
-  "config.notjustspoiled.chance_to_appear_food_in_storage": "Шансы появления еды в хранилищах",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.fresh_or_stale": "Свежая или несвежая",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.random": "Случайная",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.fresh": "Шанс появления свежей еды",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.fresh.tooltip": "Шанс появления свежей еды в хранилище.\n\nПримечание: все значения в сумме должны давать 1.",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.stale": "Шанс появления несвежей еды",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.stale.tooltip": "Шанс появления несвежей еды в хранилище.\n\nПримечание: все значения в сумме должны давать 1.",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.half-spoiled": "Шанс появления полуиспорченной еды",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.half-spoiled.tooltip": "Шанс появления полуиспорченной еды в хранилище.\n\nПримечание: все значения в сумме должны давать 1.",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.spoiled": "Шанс появления испорченной еды",
-  "config.notjustspoiled.chance_to_appear_food_in_storage.spoiled.tooltip": "Шанс появления испорченной еды в хранилище.\n\nПримечание: все значения в сумме должны давать 1.",
-
   "config.notjustspoiled.misc": "Разное",
   "config.notjustspoiled.misc.send_compatibility_warning_message": "Отправлять предупреждение о совместимости",
   "config.notjustspoiled.misc.send_compatibility_warning_message.tooltip": "Отправляет в чат предупреждение, когда портящаяся еда генерируется в таблице лута, которая не принадлежит ни одному из модификаторов лута еды.",

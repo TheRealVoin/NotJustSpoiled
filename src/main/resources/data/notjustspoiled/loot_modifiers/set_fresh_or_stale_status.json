@@ -1,5 +1,5 @@
 {
-  "type": "notjustspoiled:set_fresh_or_stale_status",
+  "type": "notjustspoiled:set_food_status",
   "conditions": [
     {
       "condition": "minecraft:any_of",
@@ -1170,5 +1170,9 @@
         }
       ]
     }
-  ]
+  ],
+  "weights": {
+    "fresh": 50,
+    "stale": 50
+  }
 }

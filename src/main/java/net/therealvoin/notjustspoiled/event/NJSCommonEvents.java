@@ -22,7 +22,6 @@ import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DataPackRegistryEvent;
 import net.therealvoin.notjustspoiled.NotJustSpoiled;
@@ -31,7 +30,6 @@ import net.therealvoin.notjustspoiled.data.foodcategory.FoodCategoryData;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusData;
 import net.therealvoin.notjustspoiled.data.recipe.SpoiledFoodBrewingRecipe;
 import net.therealvoin.notjustspoiled.foodspoilage.*;
-import net.therealvoin.notjustspoiled.config.NJSServerConfig;
 import net.therealvoin.notjustspoiled.registry.NJSDatapackRegistries;
 
 import java.nio.file.Path;
@@ -111,17 +109,6 @@ public class NJSCommonEvents {
             event.enqueueWork(() -> BrewingRecipeRegistry.addRecipe(new SpoiledFoodBrewingRecipe()));
         }
 
-        // Config events
-        @SubscribeEvent
-        public static void onConfigLoad(ModConfigEvent.Loading event) {
-            validateChances(event);
-        }
-
-        @SubscribeEvent
-        public static void onConfigReload(ModConfigEvent.Reloading event) {
-            validateChances(event);
-        }
-
         // Datapack event
         @SubscribeEvent
         public static void addCustomDatapack(AddPackFindersEvent event) {
@@ -146,53 +133,6 @@ public class NJSCommonEvents {
             );
 
             event.addRepositorySource(source -> source.accept(pack));
-        }
-
-        private static void validateChances(ModConfigEvent event) {
-            if (event.getConfig().getSpec() != NJSServerConfig.CONFIG) {
-                return;
-            }
-
-            double fresh = NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE.get();
-            double stale = NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE.get();
-            double halfSpoiled = NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_HALF_SPOILED_FOOD_IN_STORAGE.get();
-            double spoiled = NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_SPOILED_FOOD_IN_STORAGE.get();
-            double remaining = 1.0;
-
-            fresh = Math.min(fresh, remaining);
-            remaining -= fresh;
-            stale = Math.min(stale, remaining);
-            remaining -= stale;
-            halfSpoiled = Math.min(halfSpoiled, remaining);
-            remaining -= halfSpoiled;
-            spoiled = Math.min(spoiled, remaining);
-            remaining -= spoiled;
-
-            if (remaining > 0) {
-                fresh += remaining;
-            }
-
-            NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE.set(fresh);
-            NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE.set(stale);
-            NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_HALF_SPOILED_FOOD_IN_STORAGE.set(halfSpoiled);
-            NJSServerConfig.RANDOM$CHANCE_TO_APPEAR_SPOILED_FOOD_IN_STORAGE.set(spoiled);
-
-
-            fresh = NJSServerConfig.FRESH_OR_STALE$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE.get();
-            stale = NJSServerConfig.FRESH_OR_STALE$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE.get();
-            remaining = 1.0;
-
-            fresh = Math.min(fresh, remaining);
-            remaining -= fresh;
-            stale = Math.min(stale, remaining);
-            remaining -= stale;
-
-            if (remaining > 0) {
-                fresh += remaining;
-            }
-
-            NJSServerConfig.FRESH_OR_STALE$CHANCE_TO_APPEAR_FRESH_FOOD_IN_STORAGE.set(fresh);
-            NJSServerConfig.FRESH_OR_STALE$CHANCE_TO_APPEAR_STALE_FOOD_IN_STORAGE.set(stale);
         }
     }
 }
