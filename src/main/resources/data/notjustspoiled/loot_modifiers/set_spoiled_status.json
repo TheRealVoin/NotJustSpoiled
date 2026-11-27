@@ -413,11 +413,39 @@
         },
         {
           "condition": "forge:loot_table_id",
-          "loot_table_id": "dungeons_plus:leviathan_archaeology_common"
+          "loot_table_id": "groundzero:chests/garage"
         },
         {
           "condition": "forge:loot_table_id",
-          "loot_table_id": "dungeons_plus:leviathan_archaeology_rare"
+          "loot_table_id": "groundzero:chests/home"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/hospital"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/industrial"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/metro"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/office"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/penthouse"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/sewer"
+        },
+        {
+          "condition": "forge:loot_table_id",
+          "loot_table_id": "groundzero:chests/shop"
         },
         {
           "condition": "forge:loot_table_id",
