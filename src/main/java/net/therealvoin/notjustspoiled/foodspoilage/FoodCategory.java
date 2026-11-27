@@ -1,14 +1,16 @@
 package net.therealvoin.notjustspoiled.foodspoilage;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.util.thread.EffectiveSide;
-import net.therealvoin.notjustspoiled.util.ClientFoodCategoryData;
+import net.therealvoin.notjustspoiled.NotJustSpoiled;
 import net.therealvoin.notjustspoiled.data.NJSTags;
 import net.therealvoin.notjustspoiled.data.foodcategory.FoodCategoryData;
+import net.therealvoin.notjustspoiled.registry.NJSDatapackRegistries;
 
 public enum FoodCategory {
     RAW_FISH("raw_fish", NJSTags.Items.RAW_FISHES),
@@ -48,45 +50,24 @@ public enum FoodCategory {
 
     private final String key;
     private final TagKey<Item> tag;
-    private FoodCategoryData serverData;
+    private final ResourceLocation registryId;
 
     FoodCategory(String key, TagKey<Item> tag) {
         this.key = key;
         this.tag = tag;
+        this.registryId = ResourceLocation.fromNamespaceAndPath(NotJustSpoiled.MOD_ID, this.key);
     }
 
     public Component getDisplayName() {
         return Component.translatable("tooltip.notjustspoiled.food_category." + this.key).withStyle(ChatFormatting.LIGHT_PURPLE);
     }
 
-    public int getSpoilageTime() {
-        return this.getData().spoilageTime();
+    public int getSpoilageTime(RegistryAccess registryAccess) {
+        return this.getData(registryAccess).spoilageTime();
     }
 
-    public FoodCategoryData getData() {
-        if (EffectiveSide.get().isServer()) {
-            return this.serverData;
-        } else {
-            return ClientFoodCategoryData.getData().get(this);
-        }
-    }
-
-    public FoodCategoryData getServerData() {
-        return this.serverData;
-    }
-
-    public void setServerData(FoodCategoryData data) {
-        this.serverData = data;
-    }
-
-    public static FoodCategory byName(String name) {
-        for (FoodCategory foodCategory : values()) {
-            if (name.equals(foodCategory.key)) {
-                return foodCategory;
-            }
-        }
-
-        return null;
+    public FoodCategoryData getData(RegistryAccess registryAccess) {
+        return registryAccess.registryOrThrow(NJSDatapackRegistries.FOOD_CATEGORY_DATA_KEY).get(this.registryId);
     }
 
     public static FoodCategory of(ItemStack stack) {

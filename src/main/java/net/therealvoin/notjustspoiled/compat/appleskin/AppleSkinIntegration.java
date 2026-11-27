@@ -1,5 +1,6 @@
 package net.therealvoin.notjustspoiled.compat.appleskin;
 
+import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -19,7 +20,9 @@ public class AppleSkinIntegration {
 
     @SubscribeEvent
     public static void modifyFoodValues(FoodValuesEvent event) {
-        FoodStatus foodStatus = FoodSpoilageManager.getFoodStatus(event.itemStack, event.player.level());
+        Level level = event.player.level();
+        FoodStatus foodStatus = FoodSpoilageManager.getFoodStatus(event.itemStack, level);
+
         if (foodStatus == null) {
             return;
         }
@@ -27,7 +30,7 @@ public class AppleSkinIntegration {
         int defaultNutrition = event.defaultFoodValues.hunger;
         float defaultSaturationModifier = event.defaultFoodValues.saturationModifier;
         event.modifiedFoodValues = new FoodValues(
-                foodStatus.getModifiedNutrition(defaultNutrition),
+                foodStatus.getModifiedNutrition(defaultNutrition, level.registryAccess()),
                 defaultSaturationModifier
         );
     }

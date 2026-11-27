@@ -3,6 +3,7 @@ package net.therealvoin.notjustspoiled.data.loot.modifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -35,7 +36,7 @@ public abstract class AbstractSetFoodStatus extends LootModifier {
 
             if (foodSpoilage != null) {
                 foodSpoilage.setEnvironment(FoodEnvironment.STORAGE);
-                foodSpoilage.setFoodLifetime(this.getRandomFoodLifetime(FoodCategory.of(itemStack), context.getRandom()));
+                foodSpoilage.setFoodLifetime(this.getRandomFoodLifetime(FoodCategory.of(itemStack), context.getRandom(), context.getLevel().registryAccess()));
                 foodSpoilage.setLastUpdateTime(context.getLevel().getGameTime());
             }
         }
@@ -43,9 +44,9 @@ public abstract class AbstractSetFoodStatus extends LootModifier {
         return generatedLoot;
     }
 
-    private double getRandomFoodLifetime(FoodCategory foodCategory, RandomSource random) {
+    private double getRandomFoodLifetime(FoodCategory foodCategory, RandomSource random, RegistryAccess registryAccess) {
         FoodStatus foodStatus = this.getRandomFoodStatus(random);
-        int spoilageTime = foodCategory.getSpoilageTime();
+        int spoilageTime = foodCategory.getSpoilageTime(registryAccess);
 
         if (foodStatus == FoodStatus.SPOILED) {
             return spoilageTime;

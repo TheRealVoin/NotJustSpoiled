@@ -1,13 +1,17 @@
 package net.therealvoin.notjustspoiled.foodspoilage;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.fml.util.thread.EffectiveSide;
-import net.therealvoin.notjustspoiled.util.ClientFoodStatusData;
+import net.minecraft.world.level.Level;
+import net.therealvoin.notjustspoiled.NotJustSpoiled;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusData;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusEffectData;
+import net.therealvoin.notjustspoiled.registry.NJSDatapackRegistries;
+
+import java.util.List;
 
 public enum FoodStatus {
     FRESH("fresh", ChatFormatting.GREEN, 0),
@@ -18,12 +22,13 @@ public enum FoodStatus {
     private final String key;
     private final ChatFormatting color;
     private final double start;
-    private FoodStatusData serverData;
+    private final ResourceLocation registryId;
 
     FoodStatus(String key, ChatFormatting color, double start) {
         this.key = key;
         this.color = color;
         this.start = start;
+        this.registryId = ResourceLocation.fromNamespaceAndPath(NotJustSpoiled.MOD_ID, this.key);
     }
 
     public Component getDisplayName() {
@@ -47,50 +52,27 @@ public enum FoodStatus {
         return nextFoodStatus == null ? spoilageTime : nextFoodStatus.getStart(spoilageTime) - 1;
     }
 
-    public int getModifiedNutrition(int defaultNutrition) {
-        return defaultNutrition == 0 ? defaultNutrition : Math.max(1, (int) Math.round(defaultNutrition * this.getData().nutritionMultiplier()));
+    public boolean isHarmful(RegistryAccess registryAccess) {
+        return this.getData(registryAccess).isHarmful();
     }
 
-    public FoodStatusData getData() {
-        if (EffectiveSide.get().isServer()) {
-            return this.serverData;
-        } else {
-            return ClientFoodStatusData.getData().get(this);
-        }
+    public int getModifiedNutrition(int defaultNutrition, RegistryAccess registryAccess) {
+        return defaultNutrition == 0 ? defaultNutrition : Math.max(1, (int) Math.round(defaultNutrition * this.getData(registryAccess).nutritionMultiplier()));
     }
 
-    public FoodStatusData getServerData() {
-        return this.serverData;
+    private FoodStatusData getData(RegistryAccess registryAccess) {
+        return registryAccess.registryOrThrow(NJSDatapackRegistries.FOOD_STATUS_DATA_KEY).get(this.registryId);
     }
 
-    public void setServerData(FoodStatusData data) {
-        this.serverData = data;
+    public List<FoodStatusEffectData> getEffects(RegistryAccess registryAccess) {
+        return this.getData(registryAccess).effects();
     }
 
     public void applyEffects(LivingEntity entity) {
-        for (FoodStatusEffectData effectData : this.getServerData().effects()) {
-            if (entity.getRandom().nextFloat() < effectData.applyChance()) {
-                entity.addEffect(
-                        new MobEffectInstance(
-                                effectData.effect(),
-                                effectData.duration(),
-                                effectData.amplifier(),
-                                false,
-                                false
-                        ),
-                        entity
-                );
-            }
-        }
-    }
+        Level level = entity.level();
 
-    public static FoodStatus byName(String name) {
-        for (FoodStatus foodStatus : values()) {
-            if (name.equals(foodStatus.key)) {
-                return foodStatus;
-            }
+        if (!level.isClientSide()) {
+            this.getData(level.registryAccess()).applyEffects(entity);
         }
-
-        return null;
     }
 }

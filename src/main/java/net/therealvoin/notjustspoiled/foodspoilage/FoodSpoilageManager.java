@@ -1,13 +1,17 @@
 package net.therealvoin.notjustspoiled.foodspoilage;
 
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.therealvoin.notjustspoiled.config.FoodCraftingMode;
 import net.therealvoin.notjustspoiled.config.NJSServerConfig;
+import net.therealvoin.notjustspoiled.data.dimensionspoilage.DimensionSpoilageData;
 import net.therealvoin.notjustspoiled.network.DebugMessagePacket;
+import net.therealvoin.notjustspoiled.registry.NJSDatapackRegistries;
 import net.therealvoin.notjustspoiled.util.NJSUtils;
 
 public class FoodSpoilageManager {
@@ -66,7 +70,7 @@ public class FoodSpoilageManager {
         }
 
         double foodLifetime = calculateActualFoodLifetime(foodSpoilage, level);
-        int spoilageTime = FoodCategory.of(itemStack).getSpoilageTime();
+        int spoilageTime = FoodCategory.of(itemStack).getSpoilageTime(level.registryAccess());
 
         for (FoodStatus foodStatus : FoodStatus.values()) {
             if (foodLifetime < foodStatus.getEnd(spoilageTime)) {
@@ -106,7 +110,23 @@ public class FoodSpoilageManager {
     }
 
     public static double calculateActualFoodLifetime(FoodSpoilage foodSpoilage, Level level) {
-        return (level.getGameTime() - foodSpoilage.getLastUpdateTime()) * foodSpoilage.getEnvironment().getFoodSpoilageMultiplier() + foodSpoilage.getFoodLifetime();
+        double spoilageTimeAfterLastUpdate = level.getGameTime() - foodSpoilage.getLastUpdateTime();
+        double environmentMultiplier = foodSpoilage.getEnvironment().getFoodSpoilageMultiplier();
+        double dimensionMultiplier = getDimensionSpoilageMultiplier(level);
+        return spoilageTimeAfterLastUpdate * environmentMultiplier * dimensionMultiplier + foodSpoilage.getFoodLifetime();
+    }
+
+    private static double getDimensionSpoilageMultiplier(Level level) {
+        ResourceLocation currentDimension = level.dimension().location();
+        Registry<DimensionSpoilageData> registry = level.registryAccess().registryOrThrow(NJSDatapackRegistries.DIMENSION_SPOILAGE_DATA_KEY);
+
+        for (DimensionSpoilageData data : registry) {
+            if (data.dimension().equals(currentDimension)) {
+                return data.spoilageSpeedMultiplier();
+            }
+        }
+
+        return 1;
     }
 
     public static void copySpoilage(ItemStack copyFrom, ItemStack copyTo, Level level) {
@@ -118,8 +138,8 @@ public class FoodSpoilageManager {
         }
 
         updateFoodLifetime(copyFrom, level);
-        double spoilagePercent = foodSpoilage1.getFoodLifetime() / FoodCategory.of(copyFrom).getSpoilageTime();
-        foodSpoilage2.setFoodLifetime(spoilagePercent * FoodCategory.of(copyTo).getSpoilageTime());
+        double spoilagePercent = foodSpoilage1.getFoodLifetime() / FoodCategory.of(copyFrom).getSpoilageTime(level.registryAccess());
+        foodSpoilage2.setFoodLifetime(spoilagePercent * FoodCategory.of(copyTo).getSpoilageTime(level.registryAccess()));
         foodSpoilage2.setEnvironment(foodSpoilage1.getEnvironment());
         foodSpoilage2.setLastUpdateTime(foodSpoilage1.getLastUpdateTime());
     }
@@ -149,7 +169,7 @@ public class FoodSpoilageManager {
                 continue;
             }
 
-            double spoilagePercent = FoodSpoilageManager.calculateActualFoodLifetime(foodSpoilage, level) / FoodCategory.of(itemStack).getSpoilageTime();
+            double spoilagePercent = FoodSpoilageManager.calculateActualFoodLifetime(foodSpoilage, level) / FoodCategory.of(itemStack).getSpoilageTime(level.registryAccess());
 
             totalSpoilagePercent += spoilagePercent;
             worstPercent = Math.max(worstPercent, spoilagePercent);
@@ -172,7 +192,7 @@ public class FoodSpoilageManager {
                 ? totalSpoilagePercent / totalCount
                 : worstPercent;
 
-        resultStackSpoilage.setFoodLifetime(finalSpoilagePercent * FoodCategory.of(craftedItem).getSpoilageTime());
+        resultStackSpoilage.setFoodLifetime(finalSpoilagePercent * FoodCategory.of(craftedItem).getSpoilageTime(level.registryAccess()));
         resultStackSpoilage.setEnvironment(FoodEnvironment.STORAGE);
         resultStackSpoilage.setLastUpdateTime(level.getGameTime());
     }
