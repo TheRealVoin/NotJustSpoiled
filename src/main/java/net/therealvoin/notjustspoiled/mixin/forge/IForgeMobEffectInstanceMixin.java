@@ -1,10 +1,11 @@
 package net.therealvoin.notjustspoiled.mixin.forge;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.extensions.IForgeMobEffectInstance;
-import net.therealvoin.notjustspoiled.common.foodspoilage.FoodSpoilageManager;
-import net.therealvoin.notjustspoiled.common.foodspoilage.FoodStatus;
-import net.therealvoin.notjustspoiled.common.util.NJSUtils;
+import net.therealvoin.notjustspoiled.foodspoilage.FoodSpoilageManager;
+import net.therealvoin.notjustspoiled.foodspoilage.FoodStatus;
+import net.therealvoin.notjustspoiled.util.NJSUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -25,7 +26,9 @@ public interface IForgeMobEffectInstanceMixin {
             return false;
         }
 
-        FoodStatus foodStatus = FoodSpoilageManager.getFoodStatus(stack, NJSUtils.getLevelWithoutContext());
-        return foodStatus != FoodStatus.HALF_SPOILED && foodStatus != FoodStatus.SPOILED;
+        Level level = NJSUtils.getLevelWithoutContext();
+        FoodStatus foodStatus = FoodSpoilageManager.getFoodStatus(stack, level);
+
+        return foodStatus == null || !foodStatus.isHarmful(level.registryAccess());
     }
 }
