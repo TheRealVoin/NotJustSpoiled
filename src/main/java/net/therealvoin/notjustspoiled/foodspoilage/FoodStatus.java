@@ -1,24 +1,28 @@
 package net.therealvoin.notjustspoiled.foodspoilage;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.therealvoin.notjustspoiled.NotJustSpoiled;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusData;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusEffectData;
 import net.therealvoin.notjustspoiled.registry.NJSDatapackRegistries;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public enum FoodStatus {
+public enum FoodStatus implements StringRepresentable {
     FRESH("fresh", ChatFormatting.GREEN, 0),
     STALE("stale", ChatFormatting.YELLOW, 1.0 / 3.0),
     HALF_SPOILED("half-spoiled", ChatFormatting.GOLD, 2.0 / 3.0),
     SPOILED("spoiled", ChatFormatting.RED, 1);
 
+    public static final Codec<FoodStatus> CODEC = StringRepresentable.fromEnum(FoodStatus::values);
     private final String key;
     private final ChatFormatting color;
     private final double start;
@@ -74,5 +78,10 @@ public enum FoodStatus {
         if (!level.isClientSide()) {
             this.getData(level.registryAccess()).applyEffects(entity);
         }
+    }
+
+    @Override
+    public @NotNull String getSerializedName() {
+        return this.key;
     }
 }
