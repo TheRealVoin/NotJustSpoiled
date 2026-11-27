@@ -19,7 +19,7 @@ public class InvWrapperMixin {
         NJSUtils.removeSpoilageTagFromEqualityCheck(args, NJSUtils.getLevelWithoutContext());
     }
 
-    @WrapOperation(method = "insertItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;grow(I)V"))
+    @WrapOperation(method = "insertItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;grow(I)V"), remap = true)
     private void averageFoodLifetimeBeforeMerge(ItemStack stackToSetInSlot, int increment, Operation<Void> originalMethod, @Local(name = "stackInSlot") ItemStack stackInSlot) {
         FoodSpoilageManager.averageFoodLifetimeBeforeMerge(stackInSlot, stackToSetInSlot, stackToSetInSlot.getCount(), NJSUtils.getLevelWithoutContext());
         originalMethod.call(stackToSetInSlot, increment);
