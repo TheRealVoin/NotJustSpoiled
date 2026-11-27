@@ -78,11 +78,11 @@ public class NJSClientEvents {
 
             if (currentFoodStatus != FoodStatus.SPOILED) {
                 if (NJSClientConfig.SHOW_REMAINING_DAYS_TO_NEXT_FOOD_STATUS.get() && nextFoodStatus != FoodStatus.SPOILED) {
-                    tooltip.add((createTranslationLine(TO_NEXT_STATUS, currentFoodStatus.getEnd(tooltipItemCategory.getSpoilageTime()), foodSpoilage, level)));
+                    tooltip.add((createTranslationLine(TO_NEXT_STATUS, currentFoodStatus.getEnd(tooltipItemCategory.getSpoilageTime(level.registryAccess())), foodSpoilage, level)));
                 }
 
                 if (NJSClientConfig.SHOW_REMAINING_DAYS_TO_SPOILED_STATUS.get() || NJSClientConfig.SHOW_REMAINING_DAYS_TO_NEXT_FOOD_STATUS.get() && nextFoodStatus == FoodStatus.SPOILED) {
-                    tooltip.add(createTranslationLine(SPOILS_IN, tooltipItemCategory.getSpoilageTime(), foodSpoilage, level));
+                    tooltip.add(createTranslationLine(SPOILS_IN, tooltipItemCategory.getSpoilageTime(level.registryAccess()), foodSpoilage, level));
                 }
             }
 

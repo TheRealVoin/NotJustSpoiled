@@ -21,6 +21,7 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DataPackRegistryEvent;
 import net.therealvoin.notjustspoiled.NotJustSpoiled;
+import net.therealvoin.notjustspoiled.data.dimensionspoilage.DimensionSpoilageData;
 import net.therealvoin.notjustspoiled.data.foodcategory.FoodCategoryData;
 import net.therealvoin.notjustspoiled.data.foodstatus.FoodStatusData;
 import net.therealvoin.notjustspoiled.data.recipe.SpoiledFoodBrewingRecipe;
@@ -74,6 +75,12 @@ public class NJSCommonEvents {
                     NJSDatapackRegistries.FOOD_CATEGORY_DATA_KEY,
                     FoodCategoryData.CODEC,
                     FoodCategoryData.CODEC
+            );
+
+            event.dataPackRegistry(
+                    NJSDatapackRegistries.DIMENSION_SPOILAGE_DATA_KEY,
+                    DimensionSpoilageData.CODEC,
+                    DimensionSpoilageData.CODEC
             );
         }
 
