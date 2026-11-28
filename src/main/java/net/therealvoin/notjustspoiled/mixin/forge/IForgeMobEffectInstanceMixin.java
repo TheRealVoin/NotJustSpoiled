@@ -29,6 +29,6 @@ public interface IForgeMobEffectInstanceMixin {
         Level level = NJSUtils.getLevelWithoutContext();
         FoodStatus foodStatus = FoodSpoilageManager.getFoodStatus(stack, level);
 
-        return foodStatus == null || !foodStatus.isHarmful(level.registryAccess());
+        return foodStatus == null || foodStatus.canCurativeItemsRemoveEffects(level.registryAccess());
     }
 }

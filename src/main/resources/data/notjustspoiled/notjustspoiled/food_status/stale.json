@@ -1,4 +1,5 @@
 {
-  "isHarmful": false,
+  "canCurativeItemsRemoveEffects": true,
+  "canAnimalsHatchFromEggs": true,
   "nutritionMultiplier": 0.85
 }

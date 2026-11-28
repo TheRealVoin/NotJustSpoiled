@@ -56,8 +56,12 @@ public enum FoodStatus implements StringRepresentable {
         return nextFoodStatus == null ? spoilageTime : nextFoodStatus.getStart(spoilageTime) - 1;
     }
 
-    public boolean isHarmful(RegistryAccess registryAccess) {
-        return this.getData(registryAccess).isHarmful();
+    public boolean canCurativeItemsRemoveEffects(RegistryAccess registryAccess) {
+        return this.getData(registryAccess).canCurativeItemsRemoveEffects();
+    }
+
+    public boolean canAnimalsHatchFromEggs(RegistryAccess registryAccess) {
+        return this.getData(registryAccess).canAnimalsHatchFromEggs();
     }
 
     public int getModifiedNutrition(int defaultNutrition, RegistryAccess registryAccess) {

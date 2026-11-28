@@ -17,7 +17,7 @@ public abstract class OrangeItemMixin {
     private void cancelRemovingEffectsIfOrangeIsHalfSpoiledOrSpoiled(Entity entity, Operation<Void> originalMethod, @Local(argsOnly = true) ItemStack itemStack) {
         FoodStatus foodStatus = FoodSpoilageManager.getFoodStatus(itemStack, entity.level());
 
-        if (foodStatus == null || !foodStatus.isHarmful(entity.level().registryAccess())) {
+        if (foodStatus == null || foodStatus.canCurativeItemsRemoveEffects(entity.level().registryAccess())) {
             originalMethod.call(entity);
         }
     }

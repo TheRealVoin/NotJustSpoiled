@@ -6,12 +6,15 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.List;
 
-public record FoodStatusData(boolean isHarmful, double nutritionMultiplier, List<FoodStatusEffectData> effects) {
+public record FoodStatusData(boolean canCurativeItemsRemoveEffects, boolean canAnimalsHatchFromEggs, double nutritionMultiplier, List<FoodStatusEffectData> effects) {
     public static final Codec<FoodStatusData> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     Codec.BOOL
-                            .fieldOf("isHarmful")
-                            .forGetter(FoodStatusData::isHarmful),
+                            .fieldOf("canCurativeItemsRemoveEffects")
+                            .forGetter(FoodStatusData::canCurativeItemsRemoveEffects),
+                    Codec.BOOL
+                            .fieldOf("canAnimalsHatchFromEggs")
+                            .forGetter(FoodStatusData::canAnimalsHatchFromEggs),
                     Codec.doubleRange(0, 1)
                             .fieldOf("nutritionMultiplier")
                             .forGetter(FoodStatusData::nutritionMultiplier),
