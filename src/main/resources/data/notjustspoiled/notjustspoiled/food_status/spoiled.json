@@ -1,7 +1,7 @@
 {
-  "canCurativeItemsRemoveEffects": false,
-  "canAnimalsHatchFromEggs": false,
-  "nutritionMultiplier": 0.4,
+  "can_curative_items_remove_effects": false,
+  "can_animals_hatch_from_eggs": false,
+  "nutrition_multiplier": 0.4,
   "effects": [
     {
       "effect": "minecraft:poison",

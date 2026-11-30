@@ -10,13 +10,13 @@ public record FoodStatusData(boolean canCurativeItemsRemoveEffects, boolean canA
     public static final Codec<FoodStatusData> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     Codec.BOOL
-                            .fieldOf("canCurativeItemsRemoveEffects")
+                            .fieldOf("can_curative_items_remove_effects")
                             .forGetter(FoodStatusData::canCurativeItemsRemoveEffects),
                     Codec.BOOL
-                            .fieldOf("canAnimalsHatchFromEggs")
+                            .fieldOf("can_animals_hatch_from_eggs")
                             .forGetter(FoodStatusData::canAnimalsHatchFromEggs),
                     Codec.doubleRange(0, 1)
-                            .fieldOf("nutritionMultiplier")
+                            .fieldOf("nutrition_multiplier")
                             .forGetter(FoodStatusData::nutritionMultiplier),
                     FoodStatusEffectData.CODEC
                             .listOf()

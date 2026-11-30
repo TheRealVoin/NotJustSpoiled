@@ -1,5 +1,5 @@
 {
-  "canCurativeItemsRemoveEffects": true,
-  "canAnimalsHatchFromEggs": true,
-  "nutritionMultiplier": 0.85
+  "can_curative_items_remove_effects": true,
+  "can_animals_hatch_from_eggs": true,
+  "nutrition_multiplier": 0.85
 }
