@@ -109,7 +109,6 @@ public class NJSCommonEvents {
             event.enqueueWork(() -> BrewingRecipeRegistry.addRecipe(new SpoiledFoodBrewingRecipe()));
         }
 
-        // Datapack event
         @SubscribeEvent
         public static void addCustomDatapack(AddPackFindersEvent event) {
             if (event.getPackType() != PackType.SERVER_DATA) {
